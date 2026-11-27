@@ -1,0 +1,7 @@
+# Face photos, the face database and model weights must never be committed.
+.venv/
+__pycache__/
+.pytest_cache/
+models/
+data/
+results/

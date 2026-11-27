@@ -1,0 +1,13 @@
+# Python 3.10+ on Windows x64. CPU by default.
+insightface==2.1
+onnxruntime>=1.17,<2
+opencv-python>=4.9,<6
+numpy>=1.26,<3
+scipy>=1.11,<2
+pandas>=2.1,<4
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+scikit-image>=0.22,<2
+streamlit>=1.50,<2
+pyyaml>=6,<7
+pytest>=8,<10

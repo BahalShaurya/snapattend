@@ -1,0 +1,50 @@
+# SnapAttend configuration. Every tunable number lives here.
+
+# --- Decision thresholds (PLACEHOLDERS: tune with `python eval.py`) ---------
+T_HIGH: 0.45          # similarity >= T_HIGH (plus margin and quality) -> green
+T_LOW: 0.30           # similarity < T_LOW -> red / unknown
+MARGIN: 0.05          # required lead over the second-best student
+
+# --- Gallery ----------------------------------------------------------------
+gallery_agg: max      # max | top3_mean
+rolling_slots: 10     # rolling (non-enrolment) embeddings kept per student
+dup_sim: 0.98         # skip a new embedding this close to an existing one
+evict_policy: redundant   # redundant | oldest
+auto_update: false
+auto_update_extra_margin: 0.10
+
+# --- Detection and tiling ---------------------------------------------------
+det_size: 1280
+det_sizes_extra: [640]    # extra full-image scales, so close-up faces are found
+det_thresh: 0.5
+tile_size: 1600
+tile_overlap: 0.25
+nms_iou: 0.4
+tile_edge_px: 2           # drop boxes cut by an inner tile edge
+
+# --- Face quality (a failing face can be amber at best) ---------------------
+min_face_px: 40
+blur_min_var: 40.0        # Laplacian variance of the face resized to 112 px
+max_yaw: 0.45             # nose offset from eye midpoint / eye distance
+max_roll_deg: 30.0
+pitch_min: 0.10           # nose height between eye line (0) and mouth line (1)
+pitch_max: 0.95
+
+# --- Privacy and hardware ---------------------------------------------------
+keep_uploaded_photos: false
+use_gpu: false
+
+# --- Paths (relative to this file) ------------------------------------------
+db_path: data/snapattend.db
+data_dir: data
+model_dir: models/buffalo_l
+results_dir: results
+
+# --- One-time model download (setup only) -----------------------------------
+model_url: https://github.com/deepinsight/insightface/releases/download/model-zoo/buffalo_l.zip
+model_sha256: 80ffe37d8a5940d59a7384c201a2a38d4741f2f3c51eef46ebb28218a7b0ca2f
+
+# --- Evaluation -------------------------------------------------------------
+eval_sweep_step: 0.01
+eval_target_far: 0.01     # suggested T_HIGH must keep false accept rate <= this
+eval_low_recall: 0.98     # suggested T_LOW keeps this share of true matches
