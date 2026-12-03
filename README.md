@@ -6,6 +6,14 @@ assignment), and asks the teacher to resolve the uncertain ones. Each confirmed 
 added to that student's gallery, so the system adapts to a new look **without
 retraining**. Everything runs on the laptop.
 
+## Screenshots
+
+The interface has four tabs: Enrol, Take Attendance, Review and Reports. Screenshots of results (with faces) are left out of this public repository for privacy.
+
+![Enrol tab: roll number, name and photo upload, with an empty face gallery](docs/screenshots/enrol-tab.png)
+
+![Take Attendance tab: subject, date and class photo upload](docs/screenshots/take-attendance-tab.png)
+
 ## 1. Setup (Windows, once, needs internet)
 
 1. Install **Python 3.11, 64-bit** (3.10-3.13 also resolve) and tick *Add python.exe to PATH*.
